@@ -1,0 +1,45 @@
+# Lane Following Configuration for QCar2
+# Adjust these parameters based on your environment
+
+lane_detector:
+  ros__parameters:
+    # Camera topic configuration
+    camera_topic: "/camera/color_image"
+    use_compressed: false
+
+    # Region of interest (percentage of image height)
+    roi_top_percent: 0.4 # Top of ROI (0.0 = top of image)
+    roi_bottom_percent: 1.0 # Bottom of ROI (1.0 = bottom of image)
+
+    # Canny edge detection thresholds
+    canny_low: 50
+    canny_high: 150
+
+    # Hough line detection parameters
+    hough_threshold: 50
+    hough_min_line_length: 50
+    hough_max_line_gap: 100
+
+    # Debug output
+    publish_debug_image: true
+
+lane_follower:
+  ros__parameters:
+    # QCar2 vehicle parameters (Simulated - scale 1)
+    wheelbase: 2.6 # meters (distance between front and rear axles)
+    max_steering_angle: 0.5 # radians (~28.6 degrees)
+    min_steering_angle: -0.5 # radians
+
+    # Speed settings (conservative for safety)
+    cruise_speed: 0.1 # m/s when lane fully detected
+    reduced_speed: 0.05 # m/s when lane partially detected
+    stop_speed: 0.0 # m/s when no lane detected
+
+    # Stanley controller parameters (tuned for slow speeds)
+    stanley_gain: 0.5 # Gain for crosstrack error (reduced for stability)
+    heading_gain: 0.3 # Gain for heading error
+    softening_constant: 0.1 # Prevents division by zero at low speeds
+
+    # Control loop
+    control_rate: 20.0 # Hz
+    stop_on_no_lane: true # Stop vehicle if no lane detected
